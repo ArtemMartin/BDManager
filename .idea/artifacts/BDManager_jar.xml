@@ -1,0 +1,11 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="BDManager:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/BDManager_jar</output-path>
+    <root id="archive" name="BDManager.jar">
+      <element id="module-output" name="BDManager" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/org/osgeo/proj4j/0.1.0/proj4j-0.1.0.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/com/mysql/mysql-connector-j/26.10.0/mysql-connector-j-26.10.0.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$MAVEN_REPOSITORY$/com/google/protobuf/protobuf-java/4.36.1/protobuf-java-4.36.1.jar" path-in-jar="/" />
+    </root>
+  </artifact>
+</component>
