@@ -111,4 +111,16 @@ public class Cel {
     public String getOpisanie() {
         return opisanie;
     }
+
+    @Override
+    public String toString() {
+        return "Cel - > " +
+                "name = " + name  +'\n'+
+                "harakter = " + harakter + '\n' +
+                "statys = " + statys + '\n' +
+                "x = " + x + '\n' +
+                "y = " + y + '\n' +
+                "h = " + h + '\n' +
+                "opisanie = " + opisanie;
+    }
 }

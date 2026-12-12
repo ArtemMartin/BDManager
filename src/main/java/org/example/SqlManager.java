@@ -129,6 +129,34 @@ public class SqlManager {
         return name;
     }
 
+    //получить цель
+    public void getCel() {
+        int result;
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Ввести имя цели: ");
+        String name = scanner.nextLine();
+        String strSQL = "SELECT name,harakter,statys,x,y,h,opisanie FROM celi WHERE name=? LIMIT 1";
+        try (Connection conn = getConnection(); PreparedStatement pres = conn.prepareStatement(strSQL)) {
+            pres.setString(1, name);
+            try (ResultSet rs = pres.executeQuery()) {
+                if (rs.next()) {
+                    Cel cel = new Cel(rs.getString(1),
+                            Harakter.getHaracter(rs.getString(2)),
+                            Statys.getStatys(rs.getString(3)),
+                            rs.getInt(4),
+                            rs.getInt(5),
+                            rs.getInt(6),
+                            rs.getString(7));
+                    System.out.println(cel);
+                }
+            } catch (Exception ex) {
+                throw new RuntimeException(ex);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public int deletCel() {
         int result;
         Scanner scanner = new Scanner(System.in);
@@ -228,7 +256,7 @@ public class SqlManager {
     public List<Cel> getListCels() {
         List<Cel> list = new ArrayList<>();
         String sql = "SELECT * FROM celi";
-        try (Connection connection=getConnection();
+        try (Connection connection = getConnection();
              PreparedStatement ps = connection.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {

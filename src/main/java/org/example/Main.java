@@ -15,7 +15,7 @@ public class Main {
             System.out.println("Изменить характер и статус цели - 6, Изменить статус цели    - 7");
             System.out.println("Удалить цель по номеру          - 2, Добавть цель            - 3");
             System.out.println("Добавть описание к цели         - 4, Создать kmz из БД       - 5");
-            System.out.println("EXIT                            - 9");
+            System.out.println("Показать цель по номеру         - 8, EXIT                    - 9");
             System.out.println("--------------------------------------");
             System.out.print("ВВОД: ");
             vvod = scanner.nextInt();
@@ -81,6 +81,11 @@ public class Main {
                         System.out.println("Изменение статуса шляпа...");
                     }
                     break;
+                    case 8:
+                    System.out.println("---Показать цель по номеру---");
+                    new SqlManager().getCel();
+                    break;
+
                 case 9:
                     System.exit(0);
             }
