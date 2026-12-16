@@ -25,13 +25,17 @@ public class CreateListCeli {
             String[] mas;
             while ((line = reader.readLine()) != null) {
                 mas = line.split(",");
-                listCels.add(new Cel(mas[0],
-                        harakter,
-                        statys,
-                        Integer.parseInt(mas[1]),
-                        Integer.parseInt(mas[2]),
-                        Integer.parseInt(mas[3]),
-                        ""));
+                try {
+                    listCels.add(new Cel(mas[0],
+                            harakter,
+                            statys,
+                            Integer.parseInt(mas[1]),
+                            Integer.parseInt(mas[2]),
+                            Integer.parseInt(mas[3]),
+                            ""));
+                }catch(ArrayIndexOutOfBoundsException arrEx){
+                    Logger.getLogger(CreateListCeli.class.getName()).info(arrEx.getMessage());
+                }
             }
         } catch (IOException e) {
             Logger.getLogger(CreateListCeli.class.getName()).info(e.getMessage());
